@@ -5,7 +5,12 @@ import { useState, type FormEvent } from "react";
 import { useBoard } from "@/components/board-provider";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { deletePerson, savePerson } from "@/lib/people";
-import { mergePersonForm, personFormFrom, type PersonFormValues } from "@/lib/person-form";
+import {
+  canSaveEditedPerson,
+  mergePersonForm,
+  personFormFrom,
+  type PersonFormValues,
+} from "@/lib/person-form";
 import type { Person } from "@/lib/types";
 
 const emptyPerson: Person = { id: "", name: "", note: "", holidayAvailable: true };
@@ -27,6 +32,7 @@ export function PeoplePage() {
   const storedPerson = draft?.id
     ? data?.people.find((person) => person.id === draft.id)
     : undefined;
+  const deletedWhileEditing = Boolean(draft?.id && data && !storedPerson);
   const stored = draft
     ? draft.id
       ? personFormFrom(storedPerson ?? { ...emptyPerson, ...draft.baseline })
@@ -55,6 +61,15 @@ export function PeoplePage() {
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!draft || !form || !stored) return;
+
+    if (draft.id && data && !canSaveEditedPerson(draft.id, data.people)) {
+      setNotice({
+        text: "このメンバーは別の画面で削除されています。編集を終了します。",
+        error: true,
+      });
+      setDraft(null);
+      return;
+    }
 
     if (conflicts.length > 0) {
       setNotice({
@@ -156,6 +171,11 @@ export function PeoplePage() {
       {draft && form && (
         <section className="panel secondary-panel" aria-labelledby="member-form-title">
           <h2 id="member-form-title">{draft.id ? "メンバーを編集" : "メンバーを追加"}</h2>
+          {deletedWhileEditing && (
+            <p className="notice" role="alert">
+              このメンバーは別の画面で削除されています。保存せずに編集を終了してください。
+            </p>
+          )}
           <form className="secondary-form" onSubmit={save}>
             <label className="field">
               <span>表示名</span>
@@ -187,7 +207,7 @@ export function PeoplePage() {
               <button className="button" type="button" onClick={() => setDraft(null)}>
                 キャンセル
               </button>
-              <button className="button primary" type="submit">
+              <button className="button primary" type="submit" disabled={deletedWhileEditing}>
                 保存する
               </button>
             </div>

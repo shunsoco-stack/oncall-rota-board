@@ -53,3 +53,11 @@ export function mergePersonForm(
 
   return { form, conflicts };
 }
+
+export function canSaveEditedPerson(id: string, people: Array<Pick<Person, "id">>): boolean {
+  if (!id) {
+    return true;
+  }
+
+  return people.some((person) => person.id === id);
+}

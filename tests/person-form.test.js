@@ -1,5 +1,7 @@
 module.exports = function personFormTests({ assert, load, test }) {
-  const { personFormFrom, personFormsEqual, mergePersonForm } = load("../src/lib/person-form.ts");
+  const { personFormFrom, personFormsEqual, mergePersonForm, canSaveEditedPerson } = load(
+    "../src/lib/person-form.ts",
+  );
 
   const baseline = { name: "山田", note: "夜間可", holidayAvailable: true };
 
@@ -42,5 +44,18 @@ module.exports = function personFormTests({ assert, load, test }) {
     const { form, conflicts } = mergePersonForm(baseline, local, stored);
     assert.deepEqual(form, stored);
     assert.deepEqual(conflicts, []);
+  });
+
+  test("新規メンバーは保存できる", () => {
+    assert.equal(canSaveEditedPerson("", [{ id: "a" }]), true);
+  });
+
+  test("一覧に残っているメンバーは保存できる", () => {
+    assert.equal(canSaveEditedPerson("a", [{ id: "a" }, { id: "b" }]), true);
+  });
+
+  test("別画面で削除されたメンバーは保存できない", () => {
+    assert.equal(canSaveEditedPerson("a", [{ id: "b" }]), false);
+    assert.equal(canSaveEditedPerson("a", []), false);
   });
 };
