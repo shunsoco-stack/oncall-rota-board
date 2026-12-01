@@ -20,6 +20,7 @@ try {
   load("./dates-seed.test.js")(context);
   load("./rota-coverage.test.js")(context);
   load("./persistence.test.js")(context);
+  load("./category-form.test.js")(context);
 } finally {
   if (previousHook) require.extensions[".ts"] = previousHook;
   else delete require.extensions[".ts"];

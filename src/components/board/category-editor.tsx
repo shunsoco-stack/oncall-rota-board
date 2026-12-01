@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useBoard } from "@/components/board-provider";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Icon } from "@/components/icon";
+import { categoryFormFrom, mergeCategoryForm, type CategoryFormValues } from "@/lib/category-form";
 import { deleteCategory, saveCategory } from "@/lib/rota";
 import type { BoardData, DutyCategory } from "@/lib/types";
 
@@ -44,22 +45,63 @@ function CategoryFields({
   onSelect: (id: string) => void;
 }) {
   const { update } = useBoard();
-  const [name, setName] = useState(category?.name ?? "");
-  const [days, setDays] = useState<DutyCategory["days"]>(category?.days ?? "all");
-  const [startTime, setStartTime] = useState(category?.startTime ?? "18:00");
-  const [endTime, setEndTime] = useState(category?.endTime ?? "09:00");
+  const stored = categoryFormFrom(category);
+  const [draft, setDraft] = useState<{
+    baseline: CategoryFormValues;
+    edits: Partial<CategoryFormValues>;
+  } | null>(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [confirming, setConfirming] = useState(false);
+
+  const baseline = draft?.baseline ?? stored;
+  const local: CategoryFormValues = { ...stored, ...(draft?.edits ?? {}) };
+  const { form, conflicts } = mergeCategoryForm(baseline, local, stored);
+
+  function changeField<Key extends keyof CategoryFormValues>(
+    key: Key,
+    value: CategoryFormValues[Key],
+  ) {
+    setDraft((current) => ({
+      baseline: current?.baseline ?? stored,
+      edits: { ...(current?.edits ?? {}), [key]: value },
+    }));
+    setMessage("");
+  }
 
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     setMessage("");
 
+    if (conflicts.length > 0) {
+      setError(
+        "別の画面で当番区分が更新されています。内容を確認してからもう一度保存してください。",
+      );
+      setDraft({
+        baseline: stored,
+        edits: {
+          name: form.name,
+          days: form.days,
+          startTime: form.startTime,
+          endTime: form.endTime,
+        },
+      });
+      return;
+    }
+
     try {
       const id = category?.id ?? `category-${crypto.randomUUID()}`;
-      update((data) => saveCategory(data, { id, name, days, startTime, endTime }));
+      update((data) =>
+        saveCategory(data, {
+          id,
+          name: form.name,
+          days: form.days,
+          startTime: form.startTime,
+          endTime: form.endTime,
+        }),
+      );
+      setDraft(null);
       if (category) {
         setMessage("当番区分を保存しました。");
       } else {
@@ -93,8 +135,8 @@ function CategoryFields({
         <label className="field">
           <span>区分名</span>
           <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
+            value={form.name}
+            onChange={(event) => changeField("name", event.target.value)}
             required
             maxLength={32}
             placeholder="例：夜間当番"
@@ -103,8 +145,10 @@ function CategoryFields({
         <label className="field">
           <span>対象日</span>
           <select
-            value={days}
-            onChange={(event) => setDays(event.target.value === "weekends" ? "weekends" : "all")}
+            value={form.days}
+            onChange={(event) =>
+              changeField("days", event.target.value === "weekends" ? "weekends" : "all")
+            }
           >
             <option value="all">毎日</option>
             <option value="weekends">土・日のみ</option>
@@ -114,8 +158,8 @@ function CategoryFields({
           <span>開始時刻</span>
           <input
             type="time"
-            value={startTime}
-            onChange={(event) => setStartTime(event.target.value)}
+            value={form.startTime}
+            onChange={(event) => changeField("startTime", event.target.value)}
             required
           />
         </label>
@@ -123,8 +167,8 @@ function CategoryFields({
           <span>終了時刻</span>
           <input
             type="time"
-            value={endTime}
-            onChange={(event) => setEndTime(event.target.value)}
+            value={form.endTime}
+            onChange={(event) => changeField("endTime", event.target.value)}
             required
           />
         </label>
