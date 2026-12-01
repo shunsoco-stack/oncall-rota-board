@@ -5,29 +5,81 @@ import { useState, type FormEvent } from "react";
 import { useBoard } from "@/components/board-provider";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { deletePerson, savePerson } from "@/lib/people";
+import { mergePersonForm, personFormFrom, type PersonFormValues } from "@/lib/person-form";
 import type { Person } from "@/lib/types";
 
 const emptyPerson: Person = { id: "", name: "", note: "", holidayAvailable: true };
 
+type MemberDraft = {
+  id: string;
+  baseline: PersonFormValues;
+  edits: Partial<PersonFormValues>;
+};
+
 export function PeoplePage() {
   const { data, update } = useBoard();
-  const [draft, setDraft] = useState<Person | null>(null);
+  const [draft, setDraft] = useState<MemberDraft | null>(null);
   const [pendingDelete, setPendingDelete] = useState<Person | null>(null);
   const [notice, setNotice] = useState<{ text: string; error?: boolean; rota?: boolean } | null>(
     null,
   );
 
+  const storedPerson = draft?.id
+    ? data?.people.find((person) => person.id === draft.id)
+    : undefined;
+  const stored = draft
+    ? draft.id
+      ? personFormFrom(storedPerson ?? { ...emptyPerson, ...draft.baseline })
+      : personFormFrom(emptyPerson)
+    : null;
+  const local = draft && stored ? { ...stored, ...draft.edits } : null;
+  const merged = draft && stored && local ? mergePersonForm(draft.baseline, local, stored) : null;
+  const form = merged?.form;
+  const conflicts = merged?.conflicts ?? [];
+
   function edit(person: Person) {
-    setDraft(person);
+    setDraft({
+      id: person.id,
+      baseline: personFormFrom(person),
+      edits: {},
+    });
     setNotice(null);
+  }
+
+  function changeField<Key extends keyof PersonFormValues>(key: Key, value: PersonFormValues[Key]) {
+    setDraft((current) =>
+      current ? { ...current, edits: { ...current.edits, [key]: value } } : current,
+    );
   }
 
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!draft) return;
+    if (!draft || !form || !stored) return;
+
+    if (conflicts.length > 0) {
+      setNotice({
+        text: "別の画面でメンバー情報が更新されています。内容を確認してからもう一度保存してください。",
+        error: true,
+      });
+      setDraft({
+        id: draft.id,
+        baseline: stored,
+        edits: {
+          name: form.name,
+          note: form.note,
+          holidayAvailable: form.holidayAvailable,
+        },
+      });
+      return;
+    }
 
     try {
-      const person = { ...draft, id: draft.id || crypto.randomUUID() };
+      const person: Person = {
+        id: draft.id || crypto.randomUUID(),
+        name: form.name,
+        note: form.note,
+        holidayAvailable: form.holidayAvailable,
+      };
       update((current) => savePerson(current, person));
       setDraft(null);
       setNotice({ text: "メンバーを保存しました。" });
@@ -101,15 +153,15 @@ export function PeoplePage() {
         </div>
       )}
 
-      {draft && (
+      {draft && form && (
         <section className="panel secondary-panel" aria-labelledby="member-form-title">
           <h2 id="member-form-title">{draft.id ? "メンバーを編集" : "メンバーを追加"}</h2>
           <form className="secondary-form" onSubmit={save}>
             <label className="field">
               <span>表示名</span>
               <input
-                value={draft.name}
-                onChange={(event) => setDraft({ ...draft, name: event.currentTarget.value })}
+                value={form.name}
+                onChange={(event) => changeField("name", event.currentTarget.value)}
                 required
                 maxLength={40}
               />
@@ -117,10 +169,8 @@ export function PeoplePage() {
             <label className="check-field">
               <input
                 type="checkbox"
-                checked={draft.holidayAvailable}
-                onChange={(event) =>
-                  setDraft({ ...draft, holidayAvailable: event.currentTarget.checked })
-                }
+                checked={form.holidayAvailable}
+                onChange={(event) => changeField("holidayAvailable", event.currentTarget.checked)}
               />
               休日対応可
             </label>
@@ -128,9 +178,9 @@ export function PeoplePage() {
               <span>メモ</span>
               <textarea
                 rows={3}
-                value={draft.note}
+                value={form.note}
                 maxLength={160}
-                onChange={(event) => setDraft({ ...draft, note: event.currentTarget.value })}
+                onChange={(event) => changeField("note", event.currentTarget.value)}
               />
             </label>
             <div className="actions secondary-actions">

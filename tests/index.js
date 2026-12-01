@@ -21,6 +21,7 @@ try {
   load("./rota-coverage.test.js")(context);
   load("./persistence.test.js")(context);
   load("./category-form.test.js")(context);
+  load("./person-form.test.js")(context);
 } finally {
   if (previousHook) require.extensions[".ts"] = previousHook;
   else delete require.extensions[".ts"];
