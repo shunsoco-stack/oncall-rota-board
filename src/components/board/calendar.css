@@ -1,0 +1,345 @@
+/* Calendar controls */
+.board-week-controls {
+  display: grid;
+  gap: 1rem;
+}
+
+.board-week-head {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.board-week-head .board-week-range {
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.board-week-range time {
+  white-space: nowrap;
+}
+
+.board-week-navigation,
+.board-day-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.board-icon-button {
+  width: 2.75rem;
+  min-width: 2.75rem;
+  padding-inline: 0;
+}
+
+.board-week-tools {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.board-week-filter {
+  flex: 0 1 17rem;
+  min-width: 0;
+}
+
+.board-date-jump {
+  display: flex;
+  flex: 0 1 16rem;
+  align-items: flex-end;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.board-date-jump .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.board-date-jump input {
+  width: 100%;
+  min-width: 0;
+}
+
+.board-date-jump .button {
+  flex-shrink: 0;
+}
+
+/* Calendar days and shifts */
+.board-week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.75rem, 100%), 1fr));
+  align-items: stretch;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.panel.board-week-day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 10rem;
+  padding: 0.65rem;
+  text-decoration: none;
+}
+
+.board-week-day:hover {
+  border-color: var(--accent);
+}
+
+.board-week-day.is-today {
+  border-color: color-mix(in srgb, var(--good) 65%, var(--border));
+  background: color-mix(in srgb, var(--good) 6%, var(--surface));
+}
+
+.board-weekday-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.board-weekday-head.is-weekend {
+  color: var(--warning);
+}
+
+.board-today-tag {
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--good) 25%, transparent);
+  border-radius: 1rem;
+  padding: 0 0.38rem;
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+.board-week-slot {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+  padding: 0.42rem 0.5rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  overflow-wrap: anywhere;
+}
+
+.board-week-slot.is-gap {
+  border-color: color-mix(in srgb, var(--warning) 34%, var(--border));
+  background: color-mix(in srgb, var(--warning) 8%, var(--surface));
+  color: var(--warning);
+}
+
+.board-week-category,
+.board-week-hours {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.board-week-slot strong {
+  font-size: 0.84rem;
+}
+
+.board-week-none {
+  padding-block: 0.6rem;
+  font-size: 0.76rem;
+}
+
+.board-weekday-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.board-weekday-foot.is-gap {
+  color: var(--warning);
+}
+
+/* Category editing */
+.board-category-editor summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.board-category-editor summary::-webkit-details-marker {
+  display: none;
+}
+
+.board-category-editor summary > svg {
+  color: var(--accent);
+}
+
+.board-category-toggle {
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-inline: auto 0.25rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.board-category-editor[open] .board-category-toggle {
+  transform: rotate(225deg);
+}
+
+.board-category-content {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.board-category-content > .field {
+  width: min(100%, 25rem);
+}
+
+/* Day details and assignment editing */
+.board-day-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.board-back,
+.board-inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+}
+
+.board-back {
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.board-back:hover,
+.board-inline-link {
+  text-decoration: underline;
+}
+
+.board-duty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  align-items: start;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.board-duty-grid .board-empty .button {
+  margin-top: 0.7rem;
+}
+
+.board-duty {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.board-duty.is-gap {
+  border-color: color-mix(in srgb, var(--warning) 34%, var(--border));
+}
+
+.board-duty-person {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  overflow-wrap: anywhere;
+}
+
+.board-duty-person > div:last-child {
+  min-width: 0;
+}
+
+.board-duty-person strong {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 1.25rem;
+}
+
+.board-duty-person .muted {
+  font-size: 0.8rem;
+}
+
+.board-duty-note {
+  margin-top: 0.35rem;
+}
+
+.board-duty-avatar {
+  display: grid;
+  flex: 0 0 2.55rem;
+  width: 2.55rem;
+  height: 2.55rem;
+  place-items: center;
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--good) 22%, var(--border));
+  border-radius: 0.7rem;
+}
+
+.board-duty.is-gap .board-duty-avatar {
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--warning) 22%, var(--border));
+}
+
+.board-edit-form {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.board-duty-form {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.board-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.board-form-grid .field {
+  min-width: 0;
+}
+
+.board-form-grid input,
+.board-form-grid select {
+  width: 100%;
+  min-width: 0;
+}
+
+.board-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Narrow calendar controls */
+@media (max-width: 570px) {
+  .board-week-tools > * {
+    flex: 1 1 100%;
+  }
+}
