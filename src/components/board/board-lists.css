@@ -1,0 +1,120 @@
+/* Priority links and change history */
+.board-gaps,
+.board-recent,
+.board-week-gaps,
+.board-day-history {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+}
+
+.board-count {
+  flex-shrink: 0;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, var(--border));
+  color: var(--warning);
+  font-size: 0.76rem;
+  font-weight: 650;
+  padding: 0.15rem 0.55rem;
+}
+
+.board-linked-list,
+.board-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.board-linked-list li + li,
+.board-history li + li {
+  border-top: 1px solid var(--border);
+}
+
+.board-linked-row {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  gap: 0.55rem;
+  padding-block: 0.5rem;
+}
+
+.board-linked-row:hover strong {
+  text-decoration: underline;
+}
+
+.board-row-icon,
+.board-row-action {
+  flex-shrink: 0;
+  color: var(--warning);
+}
+
+.board-row-icon {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+}
+
+.board-row-main {
+  display: grid;
+  flex: 1;
+  gap: 0.1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.87rem;
+}
+
+.board-row-main .muted,
+.board-row-action {
+  font-size: 0.75rem;
+}
+
+.board-row-action {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.board-history li {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.board-history-meta,
+.board-history-people {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+}
+
+.board-history-meta,
+.board-history p {
+  font-size: 0.77rem;
+}
+
+.board-history-people {
+  font-size: 0.83rem;
+}
+
+.board-history-people svg {
+  color: var(--muted);
+}
+
+/* Narrow dashboard */
+@media (max-width: 760px) {
+  .board-home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 430px) {
+  .board-row-action > span {
+    display: none;
+  }
+}

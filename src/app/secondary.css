@@ -1,0 +1,172 @@
+/* 補助ページのレイアウト */
+
+.secondary-heading,
+.secondary-row,
+.member-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.secondary-heading,
+.secondary-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.secondary-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.secondary-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.secondary-panel > p:not(.empty-row) {
+  margin-block: 12px 16px;
+}
+
+.secondary-actions,
+.member-name {
+  flex-wrap: wrap;
+}
+
+.secondary-actions > .button,
+.secondary-heading > .button,
+.secondary-row > .button,
+.file-control > .button {
+  min-height: 44px;
+}
+
+/* メンバーとカバレッジのリスト */
+
+.secondary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.secondary-row {
+  padding-block: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.secondary-list > :last-child {
+  padding-bottom: 0;
+}
+
+.secondary-row p {
+  margin: 4px 0 0;
+  color: var(--muted, #4c5d6c);
+  font-size: 0.875rem;
+}
+
+.member-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.member-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #edf3fc;
+  color: #24539a;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.secondary-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+  max-width: 36rem;
+}
+
+.secondary-form textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.coverage-overview progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  accent-color: #2861ac;
+}
+
+.coverage-overview p strong {
+  font-size: 1.875rem;
+}
+
+/* バックアップのファイル選択と説明 */
+
+.file-control {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.file-control > input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.file-control > input:focus-visible + label {
+  outline: 3px solid var(--accent, #24539a);
+  outline-offset: 3px;
+}
+
+.file-control > input:disabled + label {
+  opacity: 0.58;
+  cursor: default;
+}
+
+.about-details {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.about-details > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.about-details dt {
+  color: var(--muted, #4c5d6c);
+}
+
+.about-details dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* スマートフォン */
+
+@media (max-width: 700px) {
+  .secondary-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .secondary-row {
+    gap: 10px;
+  }
+}

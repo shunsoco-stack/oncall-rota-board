@@ -1,0 +1,342 @@
+/* Shared board layout */
+.board-stack {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.board-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.board-section-head > div {
+  min-width: 0;
+}
+
+.board-section-head h2 {
+  margin: 0;
+  font-size: 1.17rem;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.board-section-head .muted {
+  margin-top: 0.3rem;
+  font-size: 0.84rem;
+}
+
+.board-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.board-date-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.board-date-label time {
+  white-space: nowrap;
+}
+
+.board-attention {
+  color: var(--warning);
+}
+
+.board-empty {
+  color: var(--muted);
+  padding-block: 0.8rem;
+}
+
+.panel.board-empty {
+  padding: 1rem 1.25rem;
+}
+
+.board-positive,
+.board-error,
+.board-warning {
+  border: 1px solid currentColor;
+  border-radius: 0.65rem;
+  overflow-wrap: anywhere;
+  padding: 0.58rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.board-positive {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 7%, transparent);
+  border-color: color-mix(in srgb, var(--good) 25%, transparent);
+}
+
+.board-error {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 7%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 25%, transparent);
+}
+
+.board-warning {
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 7%, transparent);
+  border-color: color-mix(in srgb, var(--warning) 25%, transparent);
+}
+
+.board-warning strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.board-warning ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+  margin-block: 0.35rem 0;
+}
+
+/* Today and seven-day coverage */
+.board-home-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.board-clock {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.board-clock > div {
+  display: grid;
+}
+
+.board-clock span {
+  font-size: 0.68rem;
+}
+
+.board-clock time {
+  color: var(--text);
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.board-clock strong {
+  margin-inline-start: 0.2rem;
+  font-size: 1rem;
+}
+
+.board-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.board-home-grid > .panel {
+  min-width: 0;
+}
+
+.board-today,
+.board-coverage-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.board-today {
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--accent) 13%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+
+.board-today .board-section-head,
+.board-coverage-card .board-section-head {
+  width: 100%;
+}
+
+.board-hero-icon,
+.board-coverage-icon {
+  display: grid;
+  flex: 0 0 2.7rem;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+  border-radius: 0.75rem;
+}
+
+.board-coverage-icon {
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 11%, var(--surface));
+  border-color: color-mix(in srgb, var(--good) 25%, var(--border));
+}
+
+.board-active {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.board-active-label {
+  color: var(--good);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.board-active li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.board-active ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-today-slots {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.board-today-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  padding: 0.65rem 0.75rem;
+  background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.board-today-slot-gap {
+  border-color: color-mix(in srgb, var(--warning) 30%, var(--border));
+}
+
+.board-today-slot > div {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.board-today-slot > div:last-child {
+  justify-items: end;
+  text-align: end;
+}
+
+.board-slot-category {
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+.board-today-slot .muted {
+  font-size: 0.72rem;
+}
+
+.board-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--good);
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.board-status.is-gap {
+  color: var(--warning);
+}
+
+.board-status-dot {
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0.18rem color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.board-coverage-value strong {
+  color: var(--text);
+  font-size: clamp(2.3rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.board-coverage-value span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.board-coverage-card progress {
+  width: 100%;
+  height: 0.52rem;
+  appearance: none;
+  accent-color: var(--good);
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text) 10%, var(--surface));
+}
+
+.board-coverage-card progress::-webkit-progress-bar {
+  background: color-mix(in srgb, var(--text) 10%, var(--surface));
+}
+
+.board-coverage-card progress::-webkit-progress-value {
+  background: var(--good);
+  border-radius: 1rem;
+}
+
+.board-coverage-card progress::-moz-progress-bar {
+  background: var(--good);
+  border-radius: 1rem;
+}
+
+.board-coverage-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.board-coverage-metrics strong:not(.board-attention) {
+  color: var(--text);
+}
+
+.board-today > .button,
+.board-coverage-card > .button {
+  margin-top: auto;
+}
